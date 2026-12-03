@@ -1,0 +1,311 @@
+/* Container */
+.typing-games-container {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(120deg, #91e0ff 0%, #ae7dff 49%, #cb5dff 100%);
+  color: #24253b;
+  min-height: 100vh;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Titles */
+.games-title {
+  font-weight: 900;
+  font-size: 3rem;
+  margin-bottom: 32px;
+  text-align: center;
+  color: #ae7dff;
+  text-shadow: 2px 2px 10px #cb5dff33;
+}
+
+/* Menu */
+.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 880px;
+}
+
+.menu-button {
+  background: linear-gradient(135deg, #ff6d6d, #ff9478);
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  padding: 18px 36px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 7px 15px rgba(255, 109, 109, 0.5);
+  user-select: none;
+  transition: background-color 0.3s ease;
+}
+
+.menu-button:hover,
+.menu-button:focus {
+  background: linear-gradient(135deg, #ff9478, #ff6d6d);
+  outline: none;
+}
+
+.menu-button.back-home {
+  background: #555b6e;
+  box-shadow: 0 7px 15px rgba(85, 91, 110, 0.5);
+}
+
+/* Game container */
+.game-container {
+  width: 90vw;
+  max-width: 740px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 48px 36px 56px;
+  box-shadow: 0 6px 25px rgba(120, 80, 235, 0.14);
+  color: #24253b;
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Back button */
+.back-button {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  font-size: 1.6rem;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: #ff6d6d;
+  border: none;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 7px 15px rgba(255, 109, 109, 0.5);
+  user-select: none;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background: #ff4747;
+}
+
+/* Game title */
+.game-title {
+  font-weight: 900;
+  font-size: 2.7rem;
+  margin-bottom: 28px;
+  text-align: center;
+  color: #ae7dff;
+  text-shadow: 2px 2px 8px #cb5dff88;
+  user-select: none;
+}
+
+/* Falling Words */
+.falling-game-area {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #f8f9fa;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #5a5a5a;
+  user-select: none;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.07);
+}
+
+.falling-word {
+  position: absolute;
+  font-weight: 800;
+  font-size: 1.6rem;
+  padding: 6px 12px;
+  background: #ff6d6d;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Word Scramble */
+.scramble-word-display {
+  font-size: 3rem;
+  font-weight: 900;
+  padding: 16px 28px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: #ae7dff;
+  color: #fff;
+  letter-spacing: 0.18em;
+  text-align: center;
+  user-select: none;
+  box-shadow: 0 6px 22px rgba(174, 125, 255, 0.7);
+}
+
+/* Inputs */
+.game-input {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px 20px;
+  font-size: 1.6rem;
+  border-radius: 14px;
+  border: 1px solid #ced4da;
+  background: #fff;
+  font-weight: 700;
+  color: #24253b;
+  outline: none;
+  user-select: text;
+  box-shadow: 0 2px 8px rgb(120 80 235 / 0.12);
+  transition: box-shadow 0.3s ease;
+}
+
+.game-input:focus {
+  box-shadow: 0 2px 12px rgb(174 125 255 / 0.6);
+  border-color: #ae7dff;
+}
+
+/* Zombie Game */
+.zombie-game-area {
+  position: relative;
+  margin-top: 20px;
+  min-height: 230px;
+  background: #fff0f6;
+  border-radius: 18px;
+  overflow-x: auto;
+  display: flex;
+  gap: 24px;
+  padding: 14px;
+  scroll-behavior: smooth;
+  color: #662244;
+  user-select: none;
+  box-shadow: inset 0 0 15px rgba(102,34,68,0.15);
+}
+
+.zombie-empty {
+  font-weight: 900;
+  font-size: 1.8rem;
+  padding: 52px;
+  user-select: none;
+  text-align: center;
+  color: #bb5a87;
+}
+
+.zombie-word {
+  min-width: 110px;
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: #efc4d6;
+  color: #662244;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+  user-select: none;
+  box-shadow: 0 2px 10px rgba(174,125,255,0.3);
+}
+
+.zombie-health {
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* Bubble Game */
+.bubble-game-area {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #fff0f6;
+  border-radius: 18px;
+  overflow: hidden;
+  user-select: none;
+  box-shadow: inset 0 0 22px rgba(174, 125, 255, 0.2);
+}
+
+.bubble-letter {
+  position: absolute;
+  border-radius: 50%;
+  background: #ae7dff;
+  width: 58px;
+  height: 58px;
+  line-height: 58px;
+  text-align: center;
+  font-size: 2.8rem;
+  color: white;
+  font-weight: 900;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  transform: translate(-50%, -50%);
+  cursor: default;
+  box-shadow: 0 0 12px #ae7dffaa;
+}
+
+/* Message */
+.game-message {
+  margin-top: 22px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: #93278f;
+  min-height: 36px;
+  user-select: none;
+}
+
+/* Score & Timer */
+.score-timer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  font-weight: 900;
+  font-size: 1.9rem;
+  color: #93278f;
+  user-select: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-container {
+    padding: 36px 24px 40px;
+    min-height: 460px;
+  }
+
+  .games-title {
+    font-size: 2.6rem;
+    margin-bottom: 26px;
+  }
+
+  .menu-button {
+    font-size: 1.4rem;
+    padding: 14px 26px;
+  }
+
+  .game-title {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+  }
+
+  .falling-word {
+    font-size: 1.4rem;
+    padding: 4px 10px;
+  }
+
+  .scramble-word-display {
+    font-size: 2.5rem;
+    padding: 14px 24px;
+  }
+
+  .game-input {
+    font-size: 1.4rem;
+    padding: 12px 16px;
+  }
+
+  .zombie-word {
+    font-size: 1.5rem;
+    padding: 16px 14px;
+  }
+
+  .bubble-letter {
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    font-size: 2rem;
+  }
+}

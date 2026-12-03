@@ -1,0 +1,322 @@
+/* Container and Layout */
+.advanced-page-container {
+  max-width: 1100px;
+  margin: 40px auto 80px;
+  padding: 20px 30px;
+  background: #f9fafb;
+  color: #1a202c;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  min-height: 90vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.advanced-page-container.darkmode {
+  background: #121212;
+  color: #cbd5e0;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+}
+
+/* Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  font-weight: 900;
+}
+
+.page-header p {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #475569;
+}
+
+.advanced-page-container.darkmode .page-header p {
+  color: #94a3b8;
+}
+
+/* Header Controls */
+.header-controls {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.btn-info-toggle, .btn-theme-toggle {
+  cursor: pointer;
+  background: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 15px rgba(49,130,206,0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-info-toggle:hover, .btn-theme-toggle:hover {
+  background: #2c7edb;
+  box-shadow: 0 10px 25px rgba(44,126,219,0.7);
+}
+
+.btn-theme-toggle {
+  background: #1e40af;
+}
+
+.advanced-page-container.darkmode .btn-theme-toggle {
+  background: #94a3b8;
+  color: #121212;
+}
+
+.advanced-page-container.darkmode .btn-theme-toggle:hover {
+  background: #cbd5e1;
+}
+
+/* Main Content */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Typing Stats */
+.typing-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.typing-stats .stat-label {
+  font-weight: 600;
+  color: #3182ce;
+  margin-right: 6px;
+}
+
+.advanced-page-container.darkmode .typing-stats .stat-label {
+  color: #93c5fd;
+}
+
+.typing-stats .stat-value {
+  color: #1a202c;
+}
+
+.advanced-page-container.darkmode .typing-stats .stat-value {
+  color: #e0e7ff;
+}
+
+/* Keyboard Section */
+.keyboard-section {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 18px 52px rgb(49 130 206 / 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: none;
+}
+
+.advanced-page-container.darkmode .keyboard-section {
+  background: #1e293b;
+  box-shadow: 0 18px 52px rgba(66, 153, 225, 0.9);
+}
+
+/* Keyboard Rows and Keys */
+.kb-row {
+  display: flex;
+  gap: 14px;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.kb-key {
+  background: #e2e8f0;
+  border-radius: 14px;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: #1e293b;
+  box-shadow:
+    0 4px 7px rgb(0 0 0 / 0.05),
+    inset 0 -3px 0 rgb(0 0 0 / 0.1);
+  position: relative;
+  transition: background-color 0.25s ease, box-shadow 0.3s ease, transform 0.18s ease;
+  user-select: none;
+  cursor: default;
+}
+
+.advanced-page-container.darkmode .kb-key {
+  background: #334155;
+  color: #cbd5e0;
+  box-shadow:
+    0 4px 7px rgba(0, 0, 0, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* States */
+.kb-key.pressed {
+  background-color: #2563eb;
+  color: white;
+  box-shadow: 0 0 20px 7px #3b82f6;
+  transform: scale(1.3);
+  z-index: 50;
+}
+
+.kb-key.stuck {
+  background-color: #ef4444;
+  color: white;
+  box-shadow: 0 0 18px 7px #f87171;
+  transform: scale(1.15);
+  z-index: 40;
+}
+
+.kb-key.repeated {
+  background-color: #fbbf24;
+  color: #78350f;
+  box-shadow: 0 0 16px 5px #fbbf24;
+  transform: scale(1.1);
+  z-index: 39;
+}
+
+.kb-key.tested {
+  background-color: #bfdbfe;
+  border: 2px solid #2563eb;
+  color: #1e40af;
+  transform: none;
+  box-shadow: 0 6px 15px rgb(37 99 235 / 0.35);
+}
+
+.advanced-page-container.darkmode .kb-key.tested {
+  background-color: #1e40af;
+  border-color: #bfdbfe;
+  color: #dbeafe;
+  box-shadow: 0 6px 15px rgba(191, 219, 254, 0.8);
+}
+
+/* Labels */
+.stuck-label, .repeated-label {
+  position: absolute;
+  bottom: 3px;
+  right: 6px;
+  font-weight: 900;
+  font-size: 0.75rem;
+  padding: 1px 5px;
+  border-radius: 6px;
+  user-select: none;
+  color: white;
+  letter-spacing: 0.03em;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.stuck-label {
+  background: #b91c1c;
+}
+
+.repeated-label {
+  background: #78350f;
+}
+
+/* Info panel */
+.info-panel {
+  margin-top: 36px;
+  padding: 20px 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgb(66 153 225 / 0.28);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s ease, padding 0.5s ease;
+}
+
+.advanced-page-container.darkmode .info-panel {
+  background: #1e293b;
+  color: #cbd5e0;
+  box-shadow: 0 12px 30px rgba(66,153,225,0.8);
+}
+
+.info-panel.expanded {
+  max-height: 400px;
+  padding: 20px 30px;
+}
+
+.info-panel h2 {
+  font-weight: 900;
+  font-size: 1.9rem;
+  margin-bottom: 18px;
+  color: #2563eb;
+}
+
+.advanced-page-container.darkmode .info-panel h2 {
+  color: #93c5fd;
+}
+
+.info-panel ul {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  list-style: inside disc;
+  padding-left: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #475569;
+  border-top: 2px solid #cbd5e1;
+  padding: 16px 0 8px;
+}
+
+.advanced-page-container.darkmode .page-footer {
+  color: #94a3b8;
+  border-color: #334155;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .typing-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .keyboard-section {
+    padding: 20px 15px;
+  }
+
+  .kb-key {
+    width: 38px !important;
+    height: 38px !important;
+    line-height: 38px !important;
+    font-size: 1rem !important;
+  }
+
+  .page-header h1 {
+    font-size: 2.3rem;
+  }
+
+  .page-header p {
+    font-size: 1.1rem;
+  }
+}
